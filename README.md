@@ -4,16 +4,17 @@
 
 ## Как это работает
 
-1. Загружаются данные [MovieLens](https://grouplens.org/datasets/movielens/): оценки пользователей (`ratings.csv`) и каталог фильмов (`movies.csv`)
-2. Проводится разведочный анализ: распределения оценок, активность пользователей
-3. Обучается модель **SVD** (матричная факторизация, библиотека scikit-surprise) — она «сжимает» разреженную матрицу пользователь–фильм в латентные факторы
-4. Данные делятся 80/20, качество оценивается по **RMSE**
-5. Функция `get_recommendations(user_id, n)` возвращает топ-N ещё не просмотренных фильмов с наибольшим предсказанным рейтингом
+1. Данные [MovieLens (ml-latest-small)](https://grouplens.org/datasets/movielens/) уже включены в репозиторий: 100 836 оценок, 610 пользователей, 9 742 фильма (`data/raw/ml-latest-small/`)
+2. Разведочный анализ: распределение оценок, топ фильмов по числу оценок
+3. Baseline — рекомендация самых популярных фильмов
+4. Основная модель — **SVD** (матричная факторизация, библиотека scikit-surprise): «сжимает» разреженную матрицу пользователь–фильм в латентные факторы
+5. Разбиение 80/20, качество — **RMSE**
+6. `get_recommendations(user_id, n)` — топ-N ещё не просмотренных фильмов с наибольшим предсказанным рейтингом
 
 ## Результаты
 
-- **RMSE на тестовой выборке: 0.88** (шкала оценок 1–5)
-- Для пользователя генерируются персональные топ-рекомендации с названиями фильмов
+- **RMSE на тестовой выборке: 0.88** (шкала оценок 0.5–5)
+- Персональные топ-N рекомендаций с названиями фильмов
 
 ## Технологии
 
@@ -25,17 +26,23 @@ Python · Pandas · NumPy · Matplotlib · Seaborn · scikit-surprise
 git clone https://github.com/DoctorGrass/movie-recommendation-system.git
 cd movie-recommendation-system
 pip install -r requirements.txt
-# датасет MovieLens (ml-latest-small) положить в data/:
-# ratings.csv, movies.csv
 jupyter notebook notebooks/MovieRecommendationSystem.ipynb
 ```
+
+Датасет уже включён в репозиторий — дополнительно скачивать ничего не нужно.
 
 ## Структура проекта
 
 ```
+├── data/
+│   └── raw/
+│       └── ml-latest-small/             # датасет MovieLens (включён)
+│           ├── ratings.csv              # 100 836 оценок
+│           ├── movies.csv               # 9 742 фильма
+│           ├── tags.csv
+│           └── links.csv
 ├── notebooks/
-│   └── MovieRecommendationSystem.ipynb   # EDA, обучение SVD, рекомендации
-├── data/                                 # датасет MovieLens
+│   └── MovieRecommendationSystem.ipynb  # EDA, SVD, рекомендации
 └── requirements.txt
 ```
 
